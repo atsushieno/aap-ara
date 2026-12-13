@@ -8,12 +8,9 @@
       library="libaap-ara-plugin-sample.so"
       gui:ui-view-factory="org.androidaudioplugin.aaparapluginsample.AraPluginViewFactory"
       gui:ui-activity="org.androidaudioplugin.aaparapluginsample.MainActivity">
-    <ports>
-      <port direction="output" content="audio" name="Analysis Out L" />
-      <port direction="output" content="audio" name="Analysis Out R" />
-    </ports>
     <extensions>
       <extension uri="urn://androidaudioplugin.org/extensions/ara/v2" />
+      <extension uri="urn://androidaudioplugin.org/extensions/buses/v1" />
     </extensions>
   </plugin>
 </plugins>

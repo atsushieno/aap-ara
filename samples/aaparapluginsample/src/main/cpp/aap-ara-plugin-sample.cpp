@@ -6,6 +6,7 @@
 #include <ARA_Library/Debug/ARAContentLogger.h>
 #include <iomanip>
 #include <aap/ext/plugin-info.h>
+#include <aap/ext/buses.h>
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -495,7 +496,7 @@ static void sample_process(AndroidAudioPlugin* plugin, aap_buffer_t* buffer, int
         post = {context->post_change_output_l, context->post_change_output_r};
     }
     // Leave MIDI/AAPXS transport buffers intact. Hosts may inject these ports in
-    // addition to the two audio outputs declared by the sample metadata.
+    // addition to the two audio outputs reported by the buses extension.
     for (int output = 0; output < 2; ++output) {
         int port = context->audio_output_ports[output];
         if (port < 0 || port >= buffer->num_ports(buffer)) continue;
@@ -510,7 +511,31 @@ static void sample_process(AndroidAudioPlugin* plugin, aap_buffer_t* buffer, int
     }
 }
 
+// One stereo analysis output and no audio input; the framework adds the event buses.
+static int32_t sample_get_bus_count(aap_buses_extension_t*, AndroidAudioPlugin*,
+                                    aap_bus_kind kind, aap_port_direction direction) {
+    return kind == AAP_BUS_KIND_AUDIO && direction == AAP_PORT_DIRECTION_OUTPUT ? 1 : 0;
+}
+static aap_bus_info_t sample_get_bus(aap_buses_extension_t* ext, AndroidAudioPlugin* plugin,
+                                     aap_bus_kind kind, aap_port_direction direction, int32_t index) {
+    aap_bus_info_t info{};
+    if (index < 0 || index >= sample_get_bus_count(ext, plugin, kind, direction))
+        return info;
+    info.id = 0;
+    info.kind = AAP_BUS_KIND_AUDIO;
+    info.direction = AAP_PORT_DIRECTION_OUTPUT;
+    info.role = AAP_BUS_ROLE_MAIN;
+    strncpy(info.name, "Analysis Out", AAP_MAX_BUS_NAME_CHARS - 1);
+    info.channel_count = 2;
+    strncpy(info.layout, "stereo", AAP_MAX_BUS_LAYOUT_CHARS - 1);
+    info.enabled = true;
+    return info;
+}
+static aap_buses_extension_t buses_extension{nullptr, sample_get_bus_count, sample_get_bus, nullptr};
+
 static void* sample_get_extension(AndroidAudioPlugin* plugin, const char* uri) {
+    if (uri && strcmp(uri, AAP_BUSES_EXTENSION_URI) == 0)
+        return &buses_extension;
     return get_context(plugin)->ara->getExtension(uri);
 }
 
