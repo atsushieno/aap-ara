@@ -21,7 +21,7 @@ using aap::ara::hostID;
 #include "aap/ara/remote-host.h"
 #include "aap/ara/registry.h"
 #include "aap/core/aapxs/ara-aapxs.h"
-#include "aap/unstable/logging.h"
+#include "aap/core/local_logging.h"
 
 #define LOG_TAG "AAP.ARA.SampleEditor"
 

@@ -4,7 +4,7 @@
 #include <cmath>
 #include <mutex>
 #include <stdexcept>
-#include "aap/unstable/logging.h"
+#include "aap/core/local_logging.h"
 
 #define LOG_TAG "AAP.ARA.AAPXS"
 
