@@ -9,6 +9,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.runBlocking
@@ -88,14 +89,11 @@ class ProjectEditorController private constructor(private val context: Context, 
             Surface(Modifier.fillMaxSize()) {
                 BoxWithConstraints(Modifier.fillMaxSize()) {
                     if (!showPluginUi || pluginInstanceId < 0) editorContent()
-                    else if (maxWidth >= 700.dp) Row(Modifier.fillMaxSize()) {
-                        Box(Modifier.weight(1f)) { editorContent() }
-                        Box(Modifier.weight(1f).safeDrawingPadding().padding(8.dp)) {
-                            HostedPluginPanel(pluginInstanceId) { showPluginUi = false }
-                        }
-                    } else Column(Modifier.fillMaxSize()) {
-                        Box(Modifier.weight(1f)) { editorContent() }
-                        Box(Modifier.weight(1f).safeDrawingPadding().padding(8.dp)) {
+                    else {
+                        val paneSize = if (maxWidth >= 700.dp) Modifier.size(maxWidth / 2, maxHeight)
+                            else Modifier.size(maxWidth, maxHeight / 2)
+                        Box(paneSize.align(Alignment.TopStart)) { editorContent() }
+                        Box(paneSize.align(Alignment.BottomEnd).safeDrawingPadding().padding(8.dp)) {
                             HostedPluginPanel(pluginInstanceId) { showPluginUi = false }
                         }
                     }
