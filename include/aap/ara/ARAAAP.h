@@ -1,4 +1,4 @@
-/* ARA companion API for Audio Plugins For Android.
+/* ARA companion API for AOSP Audio Plugins.
  * Copyright 2026 Atsushi Eno. SPDX-License-Identifier: MIT
  * The ARA API included below is licensed separately under Apache-2.0.
  */

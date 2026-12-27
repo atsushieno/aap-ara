@@ -2,7 +2,7 @@
 
 ![samples sshot](docs/images/samples.jpg)
 
-ARA SDK integration for Audio Plugins For Android, with an ARAAAP companion API and Android process adapters.
+ARA SDK integration for AOSP Audio Plugins, with an ARAAAP companion API and Android process adapters.
 
 This repository is intentionally separate from `aap-core` so that:
 

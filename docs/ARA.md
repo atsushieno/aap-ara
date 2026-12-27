@@ -1,4 +1,4 @@
-# ARAAAP: ARA SDK integration for Audio Plugins For Android (AI slop)
+# ARAAAP: ARA SDK integration for AOSP Audio Plugins (AI slop)
 
 ARAAAP is the AAP companion integration for Celemony's ARA SDK. It exposes the
 upstream `ARAFactory`, `ARADocumentControllerInstance`, and
